@@ -21,7 +21,11 @@ Route::middleware('auth')->group(function () {
         ->middleware('can:roles.view')
         ->name('roles.index');
 
-    $builtRoutes = ['dashboard', 'users.index', 'roles.index'];
+    Volt::route('branches', 'pages.branches.index')
+        ->middleware('can:setup.branches')
+        ->name('branches.index');
+
+    $builtRoutes = ['dashboard', 'users.index', 'roles.index', 'branches.index'];
 
     foreach (config('modules') as $module) {
         foreach ($module['features'] as $permission => $feature) {

@@ -147,6 +147,7 @@ return [
         'features' => [
             'setup.products' => ['label' => 'Loan Products', 'route' => 'products.index'],
             'setup.branches' => ['label' => 'Regions & Branches', 'route' => 'branches.index'],
+            'setup.manage-branches' => ['label' => 'Create & Edit Regions and Branches'],
             'setup.devices' => ['label' => 'Device Setups', 'route' => 'devices.index'],
         ],
     ],
