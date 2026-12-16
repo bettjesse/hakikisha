@@ -21,7 +21,19 @@ Route::middleware('auth')->group(function () {
         ->middleware('can:roles.view')
         ->name('roles.index');
 
-    $builtRoutes = ['dashboard', 'users.index', 'roles.index'];
+    Volt::route('customers', 'pages.customers.index')
+        ->middleware('can:customers.view')
+        ->name('customers.index');
+
+    Volt::route('customers/create', 'pages.customers.create')
+        ->middleware('can:customers.register')
+        ->name('customers.create');
+
+    Volt::route('customers/pending', 'pages.customers.pending')
+        ->middleware('can:customers.approve')
+        ->name('customers.pending');
+
+    $builtRoutes = ['dashboard', 'users.index', 'roles.index', 'customers.index', 'customers.create', 'customers.pending'];
 
     foreach (config('modules') as $module) {
         foreach ($module['features'] as $permission => $feature) {
